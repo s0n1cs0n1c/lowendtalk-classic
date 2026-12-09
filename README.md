@@ -1,15 +1,14 @@
 # LowEndTalk Classic
 
-Brings back the classic LowEndTalk UI from before the December 2026 redesign.
+Brings back the classic LowEndTalk UI from before the December 2026 redesign
 
 ## Install
 
 ### Userscripts (Tampermonkey)
 
-- **Desktop:** [`userscripts/desktop.js`](https://github.com/s0n1cs0n1c/lowendtalk-classic/raw/refs/heads/main/userscripts/desktop.js)
-- **Android:** [`userscripts/mobile.js`](https://github.com/s0n1cs0n1c/lowendtalk-classic/raw/refs/heads/main/userscripts/mobile.js)
+- **Desktop:** [`userscripts/desktop.js`](userscripts/desktop.js)
+- **Android:** [`userscripts/mobile.js`](userscripts/mobile.js)
 
-Open the file, click **Raw**, then copy the script into a new Tampermonkey script.
 
 The Android script is packed (compressed and unpacked at runtime). I had issues getting the normal script to run in Android browsers, and packing it like this was the only way I got it working.
 
