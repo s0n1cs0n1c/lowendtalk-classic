@@ -2,6 +2,8 @@
 
 Brings back the classic LowEndTalk UI from before the December 2026 redesign
 
+Tested mainly on Chrome, and works best on Chrome.
+
 ## Install
 
 ### Userscripts (Tampermonkey)
@@ -42,6 +44,7 @@ The extension has none of these extra steps, so it doesn't flicker.
 
 ## Notes
 
+- Tested mainly on Chrome (desktop) and a Chromium-based browser on Android. Other browsers should work but get less testing.
 - Dark mode follows the site's own theme toggle.
 - The theme's icon images are hosted on vgy.me.
 - Not affiliated with LowEndTalk.
