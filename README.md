@@ -6,8 +6,8 @@ Brings back the classic LowEndTalk UI from before the December 2026 redesign.
 
 ### Userscripts (Tampermonkey)
 
-- **Desktop:** [`userscripts/desktop.js`](userscripts/desktop.js)
-- **Android:** [`userscripts/mobile.js`](userscripts/mobile.js)
+- **Desktop:** [`userscripts/desktop.js`](https://github.com/s0n1cs0n1c/lowendtalk-classic/raw/refs/heads/main/userscripts/desktop.js)
+- **Android:** [`userscripts/mobile.js`](https://github.com/s0n1cs0n1c/lowendtalk-classic/raw/refs/heads/main/userscripts/mobile.js)
 
 Open the file, click **Raw**, then copy the script into a new Tampermonkey script.
 
