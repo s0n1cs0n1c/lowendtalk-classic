@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LowEndTalk Classic UI",
+  "version": "1.3.12",
+  "description": "Brings back the old lowendnew LowEndTalk theme (pre-Dec 2026).",
+  "content_scripts": [
+    {
+      "matches": ["https://lowendtalk.com/*", "https://www.lowendtalk.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
