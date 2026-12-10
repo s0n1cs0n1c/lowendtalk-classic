@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         LowEndTalk Classic UI
 // @namespace    https://lowendtalk.com/
-// @version      1.3.12
+// @version      1.3.17
 // @description  Brings back the old "lowendnew" LowEndTalk theme (pre-Dec 2026) by swapping the new theme's CSS for the archived original. Phones get the old mobile theme.
-
-
+// @match        https://lowendtalk.com/*
+// @match        https://www.lowendtalk.com/*
 // @run-at       document-start
 // @noframes
 // @grant        none
@@ -1595,7 +1595,7 @@ div.Headings div.MetaHeading{font-size: 11px}
 #Head .SiteTitle a{color: #fff}
 #Head > .Row{position: relative}
 #Head .SiteMenu{display: inline}
-#Head .SiteSearch{position: absolute !important;right: 0;top: 0;transform: none !important;margin: 0}
+#Head .SiteSearch{position: absolute !important;right: 0;top: -4px;transform: none !important;margin: 0}
 #Head .SiteSearch .InputBox{box-sizing: border-box}
 .MeBox .let-classic-theme{margin-left: -2px;cursor: pointer;vertical-align: top}
 #Panel .MeBox .let-classic-theme svg, .MeBox .let-classic-theme svg{width: 16px;height: 16px;display: block;fill: #000;stroke: none}
@@ -1629,8 +1629,8 @@ li:has(> .dropdown-menu-link-profile-layoutcards), li:has(> .dropdown-menu-link-
 .PoweredByVanilla{display: none}
 .FootMenu{margin: 0 0 20px}
 .Box.BoxCategories{cursor: pointer}
-.Box.BoxCategories h4::before{content: '\u25B6';margin-right: 4px}
-.Box.BoxCategories.cat-expand h4::before{content: '\u25BC'}
+.Box.BoxCategories h4::before{content: '\u00E2\u2013\u00B6';margin-right: 4px}
+.Box.BoxCategories.cat-expand h4::before{content: '\u00E2\u2013\u00BC'}
 .Box.BoxCategories .PanelInfo.PanelCategories{cursor: auto}
 #Content .Profile .About.let-classic-about > :not(h2):not(dl){display: none !important}
 #Content .Profile .About.let-classic-about{margin: 5px 0 !important;font-size: inherit;line-height: inherit}
@@ -3549,6 +3549,17 @@ div.bsap_1306248 a, div.bsap_1306248 iframe{display: inline-block !important;flo
 .Message img:not(.emoji), .userContent img:not(.emoji), .Signature img:not(.emoji){max-width: 100%;height: auto}
 .Message, .userContent{overflow-wrap: anywhere}
 .let-classic-mobile-switch{text-align: center;margin: 10px 0}
+.Banner{position: relative}
+.Banner ul li.let-mobile-menu{position: absolute !important;top: 0 !important;right: 115px !important;float: none !important;z-index: 7}
+.Banner ul li.let-mobile-menu > a{position: absolute !important;top: -2px !important;right: 0 !important;display: flex !important;align-items: center !important;justify-content: center !important;width: 28px !important;height: 30px !important;box-sizing: border-box !important;margin: 0 !important;padding: 0 !important;border: 0 !important;background: transparent !important;color: #fff !important;z-index: 7}
+#Frame > .Banner ul li.let-mobile-categories > a{border-left: 1px solid #627AAD !important}
+.let-mobile-menu-panel{position: absolute;top: 28px;right: 0;z-index: 50;min-width: 190px;background: #fff;border: 1px solid #ccc;border-top: 0;box-shadow: 0 3px 8px rgba(0,0,0,.25)}
+.Banner ul li.let-mobile-menu > a:focus:not(:focus-visible){outline: none}
+.let-mobile-menu-panel[hidden]{display: none}
+.let-mobile-menu-panel a{display: block;padding: 10px 14px;border-bottom: 1px solid #e5e5e5;font-size: 14px;font-weight: bold;color: #333 !important;text-decoration: none}
+.let-mobile-menu-panel a:last-child{border-bottom: 0}
+html.let-dark .let-mobile-menu-panel{background: #262626;border-color: #444}
+html.let-dark .let-mobile-menu-panel a{color: #ddd !important;border-bottom-color: #3a3a3a}
 `;
     const MOBILE_UA = /Mobi|Android|iPhone|iPod|BlackBerry|Opera Mini|IEMobile|webOS/i;
     const PHONE_BUILD = false;
@@ -3698,10 +3709,6 @@ div.bsap_1306248 a, div.bsap_1306248 iframe{display: inline-block !important;flo
         const menu = document.querySelector('#Head .SiteMenu');
         if (!menu || menu.dataset.letClassic) return;
         menu.dataset.letClassic = '1';
-        for (const li of menu.children) {
-            const a = li.querySelector(':scope > a');
-            if (a && /^(Mark All Viewed|Provider Directory|Leaderboard)$/i.test(a.textContent.trim())) li.classList.add('let-classic-hidden');
-        }
         const contact = [...menu.querySelectorAll('li.dropdown li')].find((li) => /^Contact Us$/i.test(li.textContent.trim()));
         const link = contact && contact.querySelector('a');
         if (link) {
@@ -3942,6 +3949,7 @@ div.bsap_1306248 a, div.bsap_1306248 iframe{display: inline-block !important;flo
         moon: '<path d="M20.985 12.486A9 9 0 0 1 11.514 3.015a9 9 0 1 0 9.47 9.47"/>',
         sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/><path d="m4.93 4.93 1.41 1.41m11.32 11.32 1.41 1.41M6.34 17.66l-1.41 1.41m14.14-14.14-1.41 1.41"/>',
         message: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>',
+        menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
         search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
     };
     const mobileIcon = (name) => '<svg class="let-mobile-modern-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="19" height="19"' +
@@ -3962,6 +3970,35 @@ div.bsap_1306248 a, div.bsap_1306248 iframe{display: inline-block !important;flo
         span.className = 'Alert';
         span.textContent = n;
         a.append(' ', span);
+    }
+    function addSiteMenu(banner, item) {
+        const links = [];
+        for (const li of document.querySelectorAll('#SiteMenu > li:not(.SiteMenu-phone)')) {
+            const sub = li.querySelectorAll(':scope > ul a[href]');
+            for (const a of sub.length ? sub : li.querySelectorAll(':scope > a[href]')) {
+                const text = a.textContent.trim();
+                if (text && !/^Mark All Viewed$/i.test(text)) links.push(a);
+            }
+        }
+        if (!links.length) return;
+        const panel = document.createElement('div');
+        panel.className = 'let-mobile-menu-panel';
+        panel.hidden = true;
+        for (const a of links) {
+            const copy = makeLink(a.getAttribute('href'), a.textContent.trim(), null);
+            if (a.target) { copy.target = a.target; copy.rel = 'noopener'; }
+            panel.appendChild(copy);
+        }
+        const toggle = makeLink('#', null, null);
+        toggle.title = 'Menu';
+        toggle.setAttribute('aria-label', 'Menu');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.innerHTML = mobileIcon('menu');
+        const show = (open) => { if (open) panel.style.top = ((banner.querySelector('ul') || banner).getBoundingClientRect().height || 28) + 'px'; panel.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
+        toggle.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); show(panel.hidden); });
+        document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target)) show(false); });
+        item('let-mobile-menu', toggle);
+        banner.appendChild(panel);
     }
     function buildMobile() {
         const frame = document.getElementById('Frame');
@@ -4000,6 +4037,7 @@ div.bsap_1306248 a, div.bsap_1306248 iframe{display: inline-block !important;flo
         cats.setAttribute('aria-label', 'Browse Categories');
         cats.innerHTML = mobileIcon('folder');
         item('let-mobile-categories', cats);
+        addSiteMenu(banner, item);
         const shortcut = (cls, href, label, icon) => {
             const a = makeLink(href, null, null);
             a.title = label;
