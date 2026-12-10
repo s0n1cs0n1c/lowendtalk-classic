@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         LowEndTalk Classic UI
 // @namespace    https://lowendtalk.com/
-// @version      1.3.12
+// @version      1.3.17
 // @description  Brings back the old "lowendnew" LowEndTalk theme (pre-Dec 2026) on desktop.
 // @match        https://lowendtalk.com/*
 // @match        https://www.lowendtalk.com/*
@@ -1595,7 +1595,7 @@ div.Headings div.MetaHeading{font-size: 11px}
 #Head .SiteTitle a{color: #fff}
 #Head > .Row{position: relative}
 #Head .SiteMenu{display: inline}
-#Head .SiteSearch{position: absolute !important;right: 0;top: 0;transform: none !important;margin: 0}
+#Head .SiteSearch{position: absolute !important;right: 0;top: -4px;transform: none !important;margin: 0}
 #Head .SiteSearch .InputBox{box-sizing: border-box}
 .MeBox .let-classic-theme{margin-left: -2px;cursor: pointer;vertical-align: top}
 #Panel .MeBox .let-classic-theme svg, .MeBox .let-classic-theme svg{width: 16px;height: 16px;display: block;fill: #000;stroke: none}
@@ -1629,8 +1629,8 @@ li:has(> .dropdown-menu-link-profile-layoutcards), li:has(> .dropdown-menu-link-
 .PoweredByVanilla{display: none}
 .FootMenu{margin: 0 0 20px}
 .Box.BoxCategories{cursor: pointer}
-.Box.BoxCategories h4::before{content: '\u25B6';margin-right: 4px}
-.Box.BoxCategories.cat-expand h4::before{content: '\u25BC'}
+.Box.BoxCategories h4::before{content: '\u00E2\u2013\u00B6';margin-right: 4px}
+.Box.BoxCategories.cat-expand h4::before{content: '\u00E2\u2013\u00BC'}
 .Box.BoxCategories .PanelInfo.PanelCategories{cursor: auto}
 #Content .Profile .About.let-classic-about > :not(h2):not(dl){display: none !important}
 #Content .Profile .About.let-classic-about{margin: 5px 0 !important;font-size: inherit;line-height: inherit}
@@ -1924,10 +1924,6 @@ div.Warning,span.Warning{background:#d00;background:var(--color-alert);border-co
         const menu = document.querySelector('#Head .SiteMenu');
         if (!menu || menu.dataset.letClassic) return;
         menu.dataset.letClassic = '1';
-        for (const li of menu.children) {
-            const a = li.querySelector(':scope > a');
-            if (a && /^(Mark All Viewed|Provider Directory|Leaderboard)$/i.test(a.textContent.trim())) li.classList.add('let-classic-hidden');
-        }
         const contact = [...menu.querySelectorAll('li.dropdown li')].find((li) => /^Contact Us$/i.test(li.textContent.trim()));
         const link = contact && contact.querySelector('a');
         if (link) {
